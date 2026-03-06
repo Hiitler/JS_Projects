@@ -1,0 +1,67 @@
+/* Centering the whole app */
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #2c3e50; /* Dark background to make the calculator stand out */
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.calculator {
+    background-color: #34495e; /* Calculator body color */
+    border-radius: 12px;
+    width: 180px; /* Slightly wider for better spacing */
+    padding: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4); /* Give it weight */
+}
+
+/* The Black Screen */
+#display {
+    background-color: #1a1a1a; /* Dark "LCD" background */
+    color: #00ff41;           /* Retro Matrix/LCD green text */
+    border: 2px solid #000;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    padding: 10px;
+    width: calc(100% - 24px); /* Accounts for padding/border */
+    text-align: right;
+    font-size: 24px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.8); /* Inner shadow for depth */
+}
+
+.button-container {
+    display: grid; /* Grid is better than flex-wrap for alignment */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+/* Beautiful Pop-up Buttons */
+.button {
+    width: 100%;
+    height: 45px;
+    border: none;
+    border-radius: 8px;
+    background: #ecf0f1;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    
+    /* The "Pop-up" look: a shadow on the bottom */
+    box-shadow: 0 4px #bdc3c7;
+    transition: all 0.1s;
+}
+
+/* The "Click" Effect */
+.button:active {
+    box-shadow: 0 0 #bdc3c7; /* Remove shadow on click */
+    transform: translateY(4px); /* Move button down to look pressed */
+}
+
+/* Style for operators to distinguish them */
+.operator {
+    background-color: #f39c12;
+    color: white;
+    box-shadow: 0 4px #d35400;
+}
